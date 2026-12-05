@@ -1,0 +1,33 @@
+# NAME: ChinaCDN
+# AUTHOR: self-maintained
+# REPO: https://github.com/wjs876046992/acl_rule_script
+# DESC: 国内 CDN / 下载加速域名，强制直连。
+#       这些域名同时出现在 Steam / Download 规则集里，若不提前声明，
+#       会被「大流量下载 → 折扣节点」抢先命中，国内 CDN 白白绕一圈代理。
+# NOTE: 本目录已加入 .github/workflows/sync-upstream.yml 的 PRESERVE，
+#       上游同步不会覆盖。改完 git push 即可，无需重新部署 Worker。
+# 用法：每行一条，支持 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR
+#       ⚠️ 不支持 MATCH / RULE-SET / SUB-RULE（classical 类型会丢弃并告警）
+#       ℹ️ `DOMAIN-SUFFIX,a.b` 同时命中 `a.b` 本身与其全部子域
+#          （mihomo: strings.HasSuffix(domain, "."+suffix) || domain == suffix）
+# TOTAL: 15
+# Steam 中国（蒸汽平台）CDN
+DOMAIN-SUFFIX,steamchina.com
+DOMAIN-SUFFIX,cm.steampowered.com
+# Steam 内容 CDN（腾讯云）
+DOMAIN-SUFFIX,steamcontent.tnkjmec.com
+# 完美世界 / 蒸汽平台下载
+DOMAIN-SUFFIX,csgo.wmsj.cn
+DOMAIN-SUFFIX,dota2.wmsj.cn
+DOMAIN-SUFFIX,wmsjsteam.com
+# Steam 国内下载 CDN
+DOMAIN-SUFFIX,dl.steam.clngaa.com
+DOMAIN-SUFFIX,dl.steam.ksyna.com
+DOMAIN-SUFFIX,st.dl.bscstorage.net
+DOMAIN-SUFFIX,st.dl.eccdnx.com
+DOMAIN-SUFFIX,st.dl.pinyuncloud.com
+DOMAIN-SUFFIX,steampowered.com.8686c.com
+DOMAIN-SUFFIX,steamstatic.com.8686c.com
+# 迅雷 / 迅雷 CDN
+DOMAIN-SUFFIX,xunlei.com
+DOMAIN-SUFFIX,thundercdn.com

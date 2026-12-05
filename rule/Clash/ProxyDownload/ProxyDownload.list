@@ -1,0 +1,25 @@
+# NAME: ProxyDownload
+# AUTHOR: self-maintained
+# REPO: https://github.com/wjs876046992/acl_rule_script
+# DESC: 大流量下载域名，走「🌥️ 折扣节点」代理（倍率 < 1，省钱）。
+# NOTE: 本目录已加入 .github/workflows/sync-upstream.yml 的 PRESERVE，
+#       上游同步不会覆盖。改完 git push 即可，无需重新部署 Worker。
+# ⚠️ 模板里 `RULE-SET,ProxyDownload` 必须放在 `UnBan` / `AI` / `Google`
+#    之前：这些域名会被更靠前的规则集抢先，放后面等于失效。
+#    - dl.google.com 在 UnBan 列表里（🎯 全球直连）
+#    - dl-ssl / update / play.googleapis.com 命中 Google 的 DOMAIN-KEYWORD,google
+#    - downloads.claude.ai 命中 AI 的 DOMAIN-KEYWORD,claude
+#    - release-assets.githubusercontent.com 命中 ProxyGFWlist 的 github
+# 用法：每行一条，支持 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR
+#       ⚠️ 不支持 MATCH / RULE-SET / SUB-RULE（classical 类型会丢弃并告警）
+# TOTAL: 6
+# Google 下载（Android SDK / Chrome 等）
+DOMAIN,dl.google.com
+DOMAIN,dl-ssl.google.com
+# Google 组件 / Play 更新
+DOMAIN-SUFFIX,update.googleapis.com
+DOMAIN-SUFFIX,play.googleapis.com
+# Claude 客户端下载
+DOMAIN-SUFFIX,downloads.claude.ai
+# GitHub Release 资源下载
+DOMAIN,release-assets.githubusercontent.com

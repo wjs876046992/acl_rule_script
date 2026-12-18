@@ -1,0 +1,65 @@
+# NAME: ProxyDownload
+# AUTHOR: self-maintained
+# REPO: https://github.com/wjs876046992/acl_rule_script
+# DESC: 大流量下载域名，走「🌥️ 折扣节点」代理（倍率 < 1，省钱）。
+# NOTE: 本目录已加入 .github/workflows/sync-upstream.yml 的 PRESERVE，
+#       上游同步不会覆盖。改完 git push 即可，无需重新部署 Worker。
+# ⚠️ 模板里 `RULE-SET,ProxyDownload` 必须放在 `UnBan` / `AI` / `Google`
+#    之前：这些域名会被更靠前的规则集抢先，放后面等于失效。
+#    - dl.google.com 在 UnBan 列表里（🎯 全球直连）
+#    - dl-ssl / update / play.googleapis.com 命中 Google 的 DOMAIN-KEYWORD,google
+#    - downloads.claude.ai 命中 AI 的 DOMAIN-KEYWORD,claude
+#    - release-assets.githubusercontent.com 命中 ProxyGFWlist 的 github
+# 用法：每行一条，支持 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-CIDR
+#       ⚠️ 不支持 MATCH / RULE-SET / SUB-RULE（classical 类型会丢弃并告警）
+# TOTAL: 34
+# Google 下载（Android SDK / Chrome 等）
+DOMAIN,dl.google.com
+DOMAIN,dl-ssl.google.com
+# Google 组件 / Play 更新
+DOMAIN-SUFFIX,update.googleapis.com
+DOMAIN-SUFFIX,play.googleapis.com
+# Claude 客户端下载
+DOMAIN-SUFFIX,downloads.claude.ai
+# GitHub Release 资源下载
+DOMAIN,release-assets.githubusercontent.com
+# HuggingFace 模型下载 CDN（AWS / 其它区域）
+DOMAIN-SUFFIX,hf.co
+# MoreLogin 客户端发布包下载
+DOMAIN-SUFFIX,releases.morelogin.com
+
+# ── 包管理 / 开发工具（安装包体积大，走折扣节点）──────────────────
+# 包管理 / 语言运行时
+DOMAIN-SUFFIX,nodejs.org
+DOMAIN-SUFFIX,files.pythonhosted.org
+DOMAIN-SUFFIX,repo.anaconda.com
+DOMAIN-SUFFIX,static.crates.io
+DOMAIN-SUFFIX,registry.npmjs.org
+DOMAIN-SUFFIX,repo.msys2.org
+DOMAIN-SUFFIX,releases.hashicorp.com
+# Linux 软件源 / ISO
+DOMAIN-SUFFIX,archive.ubuntu.com
+DOMAIN-SUFFIX,deb.debian.org
+DOMAIN-SUFFIX,releases.ubuntu.com
+DOMAIN-SUFFIX,dlcdn.apache.org
+# IDE / 桌面应用安装包
+DOMAIN-SUFFIX,download.jetbrains.com
+DOMAIN-SUFFIX,download.unity3d.com
+DOMAIN-SUFFIX,ardownload.adobe.com
+DOMAIN-SUFFIX,dl.pstmn.io
+DOMAIN-SUFFIX,downloads.slack-edge.com
+DOMAIN-SUFFIX,desktop-release.notion-static.com
+# DBX 数据库管理工具 客户端发布包下载
+DOMAIN-SUFFIX,dl.dbxio.com
+# 容器镜像层（拉镜像动辄 GB）
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,registry-1.docker.io
+DOMAIN-SUFFIX,production.cloudflare.docker.com
+# GitHub 源码包 / 附件
+DOMAIN-SUFFIX,objects.githubusercontent.com
+DOMAIN-SUFFIX,codeload.github.com
+DOMAIN-SUFFIX,github-releases.githubusercontent.com
+# HuggingFace LFS（hf.co 的旧域名，仍被 ProxyGFWlist 收录）
+DOMAIN-SUFFIX,cdn-lfs.huggingface.co
+# 游戏
+DOMAIN-SUFFIX,epicgames-download1.akamaized.net
